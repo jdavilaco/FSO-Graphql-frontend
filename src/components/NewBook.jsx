@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { useQuery } from '@apollo/client';
 import { useMutation } from '@apollo/client'
-import { ADD_BOOK, ALL_BOOKS } from '../queries'
+import { ADD_BOOK, ALL_BOOKS, ALL_AUTHORS, ME } from '../queries'
 
 
 const NewBook = (props) => {
@@ -10,8 +11,11 @@ const NewBook = (props) => {
   const [genre, setGenre] = useState('')
   const [genres, setGenres] = useState([])
 
+  const userResult = useQuery(ME)
+  const favoriteGenre = userResult.data?.me?.favoriteGenre
+
   const [ createBook ] = useMutation(ADD_BOOK, {
-    refetchQueries: [ { query: ALL_BOOKS } ],
+    refetchQueries: [ { query: ALL_BOOKS  }, { query: ALL_AUTHORS }, { query: ALL_BOOKS, variables: { genre: favoriteGenre } } ],
     onError: (error) => {
       const messages = error.graphQLErrors.map(e => e.message).join('\n')
       console.log(messages)
