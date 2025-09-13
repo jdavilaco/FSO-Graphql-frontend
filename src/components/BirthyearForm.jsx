@@ -5,7 +5,7 @@ import PropTypes from 'prop-types'
 import Select from 'react-select'
 import { EDIT_AUTHOR, ALL_AUTHORS } from '../queries'
 
-const BirthyearForm = ( { authors }) => {
+const BirthyearForm = ( { authors, token }) => {
   const [name, setName] = useState('')
   const [born, setBorn] = useState('')
 
@@ -24,6 +24,10 @@ const BirthyearForm = ( { authors }) => {
 
     setName('')
     setBorn('')
+  }
+
+  if (!token) {
+    return null
   }
 
   return (
@@ -53,6 +57,7 @@ const BirthyearForm = ( { authors }) => {
 
 BirthyearForm.propTypes = {
   authors: PropTypes.array.isRequired,
+  token: PropTypes.string,
 }
 
 export default BirthyearForm
